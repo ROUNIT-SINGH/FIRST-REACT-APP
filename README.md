@@ -1,4 +1,21 @@
 # Getting Started with Create React App
+## Components added
+
+- InputField: Flexible input with variants, sizes, states, clear button and password toggle
+- DataTable: Sortable columns, optional row selection, loading and empty state
+
+## Storybook
+
+Run:
+
+```
+npm run storybook
+```
+
+## TailwindCSS
+
+Tailwind is configured via `tailwind.config.js` and imported in `src/index.css`.
+
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
