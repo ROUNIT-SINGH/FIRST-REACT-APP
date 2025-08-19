@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-webpack5';
 import React from 'react';
-import { DataTable, type Column } from '../components/ui/data-table/DataTable';
+import { DataTable, type Column, type DataTableProps } from '../components/ui/data-table/DataTable';
 
 interface UserRow {
 	id: number;
@@ -20,13 +20,17 @@ const data: UserRow[] = [
 	{ id: 3, name: 'Alice', email: 'alice@example.com' },
 ];
 
-const meta: Meta<typeof DataTable<UserRow>> = {
+const UserTable = (props: DataTableProps<UserRow>) => (
+	<DataTable<UserRow> {...props} />
+);
+
+const meta: Meta<typeof UserTable> = {
 	title: 'UI/DataTable',
-	component: DataTable<UserRow>,
+	component: UserTable,
 };
 
 export default meta;
-type Story = StoryObj<typeof DataTable<UserRow>>;
+type Story = StoryObj<typeof UserTable>;
 
 export const Basic: Story = {
 	args: {

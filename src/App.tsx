@@ -1,6 +1,5 @@
 import React from 'react';
 import './App.css';
-import React from 'react';
 import { InputField } from './components/ui/input';
 import { DataTable } from './components/ui/data-table';
 

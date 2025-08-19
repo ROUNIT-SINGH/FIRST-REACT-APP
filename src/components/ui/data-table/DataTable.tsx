@@ -16,9 +16,9 @@ export interface DataTableProps<T> {
 	className?: string;
 }
 
-type SortState<T> = { columnKey: string; direction: 'asc' | 'desc' } | null;
+type SortState = { columnKey: string; direction: 'asc' | 'desc' } | null;
 
-export function DataTable<T extends Record<string, unknown>>({
+export function DataTable<T extends object>({
 	data,
 	columns,
 	loading = false,
@@ -27,7 +27,7 @@ export function DataTable<T extends Record<string, unknown>>({
 	className,
 }: DataTableProps<T>) {
 	const [selectedKeys, setSelectedKeys] = React.useState<Set<number>>(new Set());
-	const [sort, setSort] = React.useState<SortState<T>>(null);
+	const [sort, setSort] = React.useState<SortState>(null);
 
 	const sortedData = React.useMemo(() => {
 		if (!sort) return data;
